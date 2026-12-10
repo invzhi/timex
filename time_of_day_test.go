@@ -12,7 +12,7 @@ func BenchmarkTimeOfDayClock(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			timeOfDay.Clock()
 		}
 	})
@@ -21,7 +21,7 @@ func BenchmarkTimeOfDayClock(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t.Clock()
 		}
 	})
@@ -31,7 +31,7 @@ func BenchmarkTimeOfDayHour(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			timeOfDay.Hour()
 		}
 	})
@@ -40,7 +40,7 @@ func BenchmarkTimeOfDayHour(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t.Hour()
 		}
 	})
@@ -50,7 +50,7 @@ func BenchmarkTimeOfDayMinute(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			timeOfDay.Minute()
 		}
 	})
@@ -59,7 +59,7 @@ func BenchmarkTimeOfDayMinute(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t.Minute()
 		}
 	})
@@ -69,7 +69,7 @@ func BenchmarkTimeOfDaySecond(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			timeOfDay.Second()
 		}
 	})
@@ -78,7 +78,7 @@ func BenchmarkTimeOfDaySecond(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t.Second()
 		}
 	})
@@ -88,7 +88,7 @@ func BenchmarkTimeOfDayNanosecond(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			timeOfDay.Nanosecond()
 		}
 	})
@@ -97,7 +97,7 @@ func BenchmarkTimeOfDayNanosecond(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t.Nanosecond()
 		}
 	})
@@ -107,7 +107,7 @@ func BenchmarkTimeOfDayAdd(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			timeOfDay.AddDuration(24 * time.Hour)
 		}
 	})
@@ -116,7 +116,7 @@ func BenchmarkTimeOfDayAdd(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t.Add(24 * time.Hour)
 		}
 	})
@@ -127,7 +127,7 @@ func BenchmarkTimeOfDaySub(b *testing.B) {
 	t2 := timex.MustNewTimeOfDay(14, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t1.Sub(t2)
 		}
 	})
@@ -137,7 +137,7 @@ func BenchmarkTimeOfDaySub(b *testing.B) {
 		tt2 := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			tt1.Sub(tt2)
 		}
 	})

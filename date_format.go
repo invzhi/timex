@@ -1,6 +1,8 @@
 package timex
 
-import "errors"
+import (
+	"errors"
+)
 
 const (
 	tokenYearTwoDigit = iota + 1

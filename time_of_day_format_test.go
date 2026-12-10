@@ -12,13 +12,13 @@ func BenchmarkTimeOfDayParse(b *testing.B) {
 	value := "15:04:05.000000006"
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := timex.ParseTimeOfDay("HH:mm:ss", value)
 			assert.NoError(b, err)
 		}
 	})
 	b.Run("Time", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := time.ParseInLocation("15:04:05.000000000", value, time.UTC)
 			assert.NoError(b, err)
 		}
@@ -29,7 +29,7 @@ func BenchmarkTimeOfDayFormat(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			timeOfDay.Format("HH:mm:ss")
 		}
 	})
@@ -38,7 +38,7 @@ func BenchmarkTimeOfDayFormat(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t.Format("15:04:05.000000000")
 		}
 	})
@@ -48,7 +48,7 @@ func BenchmarkTimeOfDayMarshalJSON(b *testing.B) {
 	timeOfDay := timex.MustNewTimeOfDay(15, 4, 5, 6)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := timeOfDay.MarshalJSON()
 			assert.NoError(b, err)
 		}
@@ -58,7 +58,7 @@ func BenchmarkTimeOfDayMarshalJSON(b *testing.B) {
 		t := time.Date(2006, 1, 2, hour, min, sec, nsec, time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := t.MarshalJSON()
 			assert.NoError(b, err)
 		}
@@ -70,7 +70,7 @@ func BenchmarkTimeOfDayUnmarshalJSON(b *testing.B) {
 		var timeOfDay timex.TimeOfDay
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			err := timeOfDay.UnmarshalJSON([]byte(`"15:04:05.000000006"`))
 			assert.NoError(b, err)
 		}
@@ -80,7 +80,7 @@ func BenchmarkTimeOfDayUnmarshalJSON(b *testing.B) {
 		assert.NoError(b, err)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			var d time.Time
 			err = d.UnmarshalJSON(bytes)
 			assert.NoError(b, err)

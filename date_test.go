@@ -14,7 +14,7 @@ func BenchmarkDateOrdinalDate(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.OrdinalDate()
 		}
 	})
@@ -22,7 +22,7 @@ func BenchmarkDateOrdinalDate(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.YearDay()
 		}
 	})
@@ -32,7 +32,7 @@ func BenchmarkDateDate(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.Date()
 		}
 	})
@@ -40,7 +40,7 @@ func BenchmarkDateDate(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.Date()
 		}
 	})
@@ -50,7 +50,7 @@ func BenchmarkDateYear(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.Year()
 		}
 	})
@@ -58,7 +58,7 @@ func BenchmarkDateYear(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.Year()
 		}
 	})
@@ -68,7 +68,7 @@ func BenchmarkDateMonth(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.Month()
 		}
 	})
@@ -76,7 +76,7 @@ func BenchmarkDateMonth(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.Month()
 		}
 	})
@@ -86,7 +86,7 @@ func BenchmarkDateDay(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.Day()
 		}
 	})
@@ -94,7 +94,7 @@ func BenchmarkDateDay(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.Day()
 		}
 	})
@@ -104,7 +104,7 @@ func BenchmarkDateDayOfYear(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.DayOfYear()
 		}
 	})
@@ -112,7 +112,7 @@ func BenchmarkDateDayOfYear(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.YearDay()
 		}
 	})
@@ -122,7 +122,7 @@ func BenchmarkDateWeekday(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.Weekday()
 		}
 	})
@@ -130,7 +130,7 @@ func BenchmarkDateWeekday(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.Weekday()
 		}
 	})
@@ -140,7 +140,7 @@ func BenchmarkDateISOWeek(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.ISOWeek()
 		}
 	})
@@ -148,7 +148,7 @@ func BenchmarkDateISOWeek(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.ISOWeek()
 		}
 	})
@@ -158,7 +158,7 @@ func BenchmarkDateAdd(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.Add(10, 100, 1000)
 		}
 	})
@@ -166,7 +166,7 @@ func BenchmarkDateAdd(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.AddDate(10, 100, 1000)
 		}
 	})
@@ -176,7 +176,7 @@ func BenchmarkDateAddDays(b *testing.B) {
 	date := timex.MustNewDate(2006, 12, 20)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.AddDays(1000)
 		}
 	})
@@ -184,7 +184,7 @@ func BenchmarkDateAddDays(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.Add(1000 * 24 * time.Hour)
 		}
 	})
@@ -195,7 +195,7 @@ func BenchmarkDateSub(b *testing.B) {
 	d2 := timex.MustNewDate(1970, 1, 1)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d1.Sub(d2)
 		}
 	})
@@ -204,7 +204,7 @@ func BenchmarkDateSub(b *testing.B) {
 		t2 := d2.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			t1.Sub(t2)
 		}
 	})

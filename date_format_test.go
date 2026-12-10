@@ -13,13 +13,13 @@ func BenchmarkDateParse(b *testing.B) {
 	value := "02/01/2006"
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := timex.ParseDate("DD/MM/YYYY", value)
 			assert.NoError(b, err)
 		}
 	})
 	b.Run("Time", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := time.ParseInLocation("02/01/2006", value, time.UTC)
 			assert.NoError(b, err)
 		}
@@ -30,7 +30,7 @@ func BenchmarkDateFormat(b *testing.B) {
 	date := timex.MustNewDate(2006, 1, 2)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			date.Format("YYYY-MM-DD")
 		}
 	})
@@ -38,7 +38,7 @@ func BenchmarkDateFormat(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			d.Format("2006-01-02")
 		}
 	})
@@ -46,14 +46,14 @@ func BenchmarkDateFormat(b *testing.B) {
 
 func BenchmarkDateString(b *testing.B) {
 	date := timex.MustNewDate(2006, 1, 2)
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = date.String()
 	}
 }
 
 func BenchmarkDateGoString(b *testing.B) {
 	date := timex.MustNewDate(2006, 1, 2)
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = date.GoString()
 	}
 }
@@ -62,7 +62,7 @@ func BenchmarkDateMarshalJSON(b *testing.B) {
 	date := timex.MustNewDate(2006, 1, 2)
 
 	b.Run("Timex", func(b *testing.B) {
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := date.MarshalJSON()
 			assert.NoError(b, err)
 		}
@@ -71,7 +71,7 @@ func BenchmarkDateMarshalJSON(b *testing.B) {
 		d := date.Time(time.UTC)
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			_, err := d.MarshalJSON()
 			assert.NoError(b, err)
 		}
@@ -82,7 +82,7 @@ func BenchmarkDateUnmarshalJSON(b *testing.B) {
 	b.Run("Timex", func(b *testing.B) {
 		var date timex.Date
 
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			err := date.UnmarshalJSON([]byte(`"2006-01-02"`))
 			assert.NoError(b, err)
 		}
@@ -91,7 +91,7 @@ func BenchmarkDateUnmarshalJSON(b *testing.B) {
 		bytes, _ := time.Date(2006, 1, 2, 0, 0, 0, 0, time.UTC).MarshalJSON()
 
 		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
+		for b.Loop() {
 			var d time.Time
 			err := d.UnmarshalJSON(bytes)
 			assert.NoError(b, err)
